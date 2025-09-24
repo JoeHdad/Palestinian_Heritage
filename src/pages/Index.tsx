@@ -4,49 +4,41 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { ArrowRight, MapPin, Palette, Leaf, Heart, Book } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 const Index = () => {
-  const featuredSections = [
-    {
-      title: 'Historic Cities',
-      arTitle: 'المدن التاريخية',
-      description: 'Explore Jerusalem, Bethlehem, Hebron, and other ancient Palestinian cities',
-      icon: MapPin,
-      color: 'text-primary',
-      link: '/cities',
-      gradient: 'from-primary to-primary-glow'
-    },
-    {
-      title: 'Gaza Resilience',
-      arTitle: 'صمود غزة',
-      description: 'Discover the unbreakable spirit and rich culture of Gaza',
-      icon: Heart,
-      color: 'text-accent',
-      link: '/gaza',
-      gradient: 'from-accent to-cultural-terracotta'
-    },
-    {
-      title: 'Cultural Heritage',
-      arTitle: 'التراث الثقافي',
-      description: 'Tatreez embroidery, dabke dance, and traditional arts',
-      icon: Palette,
-      color: 'text-heritage',
-      link: '/heritage',
-      gradient: 'from-heritage to-olive'
-    },
-    {
-      title: 'Olive Fields',
-      arTitle: 'حقول الزيتون',
-      description: 'Sacred groves and the symbolism of Palestinian olive trees',
-      icon: Leaf,
-      color: 'text-olive',
-      link: '/olive-fields',
-      gradient: 'from-olive to-olive-light'
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
+  const featuredSections = [{
+    title: 'Historic Cities',
+    arTitle: 'المدن التاريخية',
+    description: 'Explore Jerusalem, Bethlehem, Hebron, and other ancient Palestinian cities',
+    icon: MapPin,
+    color: 'text-primary',
+    link: '/cities',
+    gradient: 'from-primary to-primary-glow'
+  }, {
+    title: 'Gaza Resilience',
+    arTitle: 'صمود غزة',
+    description: 'Discover the unbreakable spirit and rich culture of Gaza',
+    icon: Heart,
+    color: 'text-accent',
+    link: '/gaza',
+    gradient: 'from-accent to-cultural-terracotta'
+  }, {
+    title: 'Cultural Heritage',
+    arTitle: 'التراث الثقافي',
+    description: 'Tatreez embroidery, dabke dance, and traditional arts',
+    icon: Palette,
+    color: 'text-heritage',
+    link: '/heritage',
+    gradient: 'from-heritage to-olive'
+  }, {
+    title: 'Olive Fields',
+    arTitle: 'حقول الزيتون',
+    description: 'Sacred groves and the symbolism of Palestinian olive trees',
+    icon: Leaf,
+    color: 'text-olive',
+    link: '/olive-fields',
+    gradient: 'from-olive to-olive-light'
+  }];
+  return <div className="min-h-screen">
       {/* Hero Section */}
       <HeroSection />
 
@@ -54,21 +46,20 @@ const Index = () => {
       <section className="py-20 heritage-pattern">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="font-arabic text-4xl md:text-6xl font-bold text-heritage mb-4">
+            <h2 className="font-arabic text-4xl text-heritage mb-4 md:text-5xl font-extrabold">
               اكتشف التراث الفلسطيني
             </h2>
-            <h3 className="font-body text-2xl md:text-4xl font-light text-muted-foreground mb-6">
+            <h3 className="font-body text-2xl font-light text-muted-foreground mb-6 md:text-4xl">
               Discover Palestinian Heritage
             </h3>
-            <p className="font-body text-lg max-w-3xl mx-auto text-muted-foreground leading-relaxed">
+            <p className="font-body max-w-3xl mx-auto text-muted-foreground leading-relaxed text-base">
               Journey through centuries of culture, tradition, and resilience. 
               Each section reveals a different facet of Palestinian identity and heritage.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-            {featuredSections.map((section) => (
-              <Link key={section.link} to={section.link}>
+            {featuredSections.map(section => <Link key={section.link} to={section.link}>
                 <Card className="cultural-card embroidery-border group h-full hover:shadow-[var(--shadow-heritage)] transition-all duration-300">
                   <CardHeader className="text-center">
                     <div className={`p-6 rounded-full bg-gradient-to-br ${section.gradient} w-fit mx-auto mb-4 group-hover:scale-110 transition-transform`}>
@@ -88,8 +79,7 @@ const Index = () => {
                     </Button>
                   </CardContent>
                 </Card>
-              </Link>
-            ))}
+              </Link>)}
           </div>
         </div>
       </section>
@@ -100,10 +90,10 @@ const Index = () => {
           <div className="max-w-4xl mx-auto">
             <Book className="w-16 h-16 text-heritage mx-auto mb-8" />
             <blockquote className="space-y-6">
-              <p className="font-arabic text-3xl md:text-4xl text-heritage italic leading-relaxed">
+              <p className="font-arabic text-3xl text-heritage italic leading-relaxed font-bold md:text-xl">
                 "على هذه الأرض ما يستحق الحياة: على هذه الأرض سيدة الأرض، أم البدايات أم النهايات"
               </p>
-              <p className="font-body text-xl md:text-2xl text-muted-foreground italic">
+              <p className="font-body text-xl text-muted-foreground italic md:text-lg">
                 "On this earth is what makes life worth living: on this earth is the Lady of Earth, 
                 mother of all beginnings, mother of all endings"
               </p>
@@ -146,8 +136,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
