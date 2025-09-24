@@ -2,39 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Palestinian Heritage Design System - Cultural Colors & Patterns */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Base Colors */
+    --background: 48 12% 96%;
+    --foreground: 240 100% 3%;
+
+    /* Palestinian Flag Colors */
+    --palestine-black: 240 100% 3%;
+    --palestine-white: 0 0% 100%;
+    --palestine-red: 0 84% 45%;
+    --palestine-green: 120 45% 25%;
+
+    /* Cultural Earth Tones */
+    --olive-green: 75 35% 35%;
+    --olive-light: 75 25% 55%;
+    --stone-beige: 45 15% 85%;
+    --desert-sand: 35 20% 80%;
+    --clay-terracotta: 15 65% 60%;
+
+    /* Design System Tokens */
+    --primary: 120 45% 25%; /* Palestine Green */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 120 45% 35%;
+
+    --secondary: 35 20% 80%; /* Desert Sand */
+    --secondary-foreground: 240 100% 3%;
+
+    --accent: 0 84% 45%; /* Palestine Red */
+    --accent-foreground: 0 0% 100%;
+
+    --heritage: 75 35% 35%; /* Olive Green */
+    --heritage-foreground: 0 0% 100%;
+
+    --muted: 45 15% 85%;
+    --muted-foreground: 240 50% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 100% 3%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --border: 45 15% 75%;
+    --input: 45 15% 85%;
+    --ring: 120 45% 25%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Cultural Gradients */
+    --gradient-heritage: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--heritage)));
+    --gradient-sunset: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--clay-terracotta)));
+    --gradient-earth: linear-gradient(180deg, hsl(var(--secondary)), hsl(var(--stone-beige)));
+    --gradient-olive: linear-gradient(120deg, hsl(var(--olive-green)), hsl(var(--olive-light)));
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Cultural Shadows */
+    --shadow-heritage: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-embroidery: 0 4px 20px hsl(var(--accent) / 0.2);
+    --shadow-gentle: 0 2px 10px hsl(var(--muted-foreground) / 0.1);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Animation Variables */
+    --transition-cultural: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.3s ease-out;
 
     --radius: 0.5rem;
 
@@ -101,5 +127,58 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Cultural Typography */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Cultural Patterns & Components */
+@layer components {
+  .embroidery-border {
+    @apply relative overflow-hidden;
+  }
+  
+  .embroidery-border::before {
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    content: '';
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0px,
+      transparent 1px,
+      transparent 4px,
+      hsl(var(--accent)) 5px
+    );
+  }
+  
+  .embroidery-border:hover::before {
+    @apply opacity-20;
+  }
+
+  .heritage-pattern {
+    background-image: 
+      radial-gradient(circle at 2px 2px, hsl(var(--primary) / 0.1) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .olive-texture {
+    background-image: 
+      repeating-linear-gradient(
+        45deg,
+        hsl(var(--heritage) / 0.05),
+        hsl(var(--heritage) / 0.05) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+  }
+
+  .cultural-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-lg p-6;
+    @apply shadow-[var(--shadow-gentle)] hover:shadow-[var(--shadow-heritage)];
+    @apply transition-[var(--transition-cultural)] hover:scale-[1.02];
+  }
+
+  .hero-gradient {
+    background: var(--gradient-heritage);
   }
 }

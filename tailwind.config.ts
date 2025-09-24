@@ -22,30 +22,42 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        heritage: {
+          DEFAULT: "hsl(var(--heritage))",
+          foreground: "hsl(var(--heritage-foreground))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        palestine: {
+          black: "hsl(var(--palestine-black))",
+          white: "hsl(var(--palestine-white))",
+          red: "hsl(var(--palestine-red))",
+          green: "hsl(var(--palestine-green))",
+        },
+        olive: {
+          DEFAULT: "hsl(var(--olive-green))",
+          light: "hsl(var(--olive-light))",
+        },
+        cultural: {
+          beige: "hsl(var(--stone-beige))",
+          sand: "hsl(var(--desert-sand))",
+          terracotta: "hsl(var(--clay-terracotta))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -57,6 +69,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      fontFamily: {
+        'arabic': ['Amiri', 'serif'],
+        'body': ['Inter', 'sans-serif'],
+        'display': ['Amiri', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
