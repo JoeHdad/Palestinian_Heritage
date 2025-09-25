@@ -1,0 +1,10 @@
+# Docker Compose configuration
+# To be filled in later
+
+version: '3.8'
+
+services:
+  # Backend service
+  # Frontend service
+  # Database
+  # Redis
