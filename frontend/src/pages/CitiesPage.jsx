@@ -1,54 +1,46 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchCities, setSelectedCity, clearSelectedCity } from '../store/slices/citiesSlice'
+import { fetchBlogs, clearBlogs } from '../store/slices/blogsSlice'
 import MapComponent from '../components/MapComponent'
 import CityCard from '../components/CityCard'
 
 const CitiesPage = () => {
-  const [cities, setCities] = useState([])
-  const [selectedCity, setSelectedCity] = useState(null)
-  const [cityBlogs, setCityBlogs] = useState([])
-  const [loading, setLoading] = useState(true)
+  const dispatch = useDispatch()
+  const { cities, selectedCity, loading, error } = useSelector((state) => state.cities)
+  const { blogs: cityBlogs } = useSelector((state) => state.blogs)
 
   useEffect(() => {
-    fetchCities()
-  }, [])
-
-  const fetchCities = async () => {
-    try {
-      const response = await fetch('http://localhost:8000/api/cities/')
-      const data = await response.json()
-      setCities(data)
-    } catch (error) {
-      console.error('Error fetching cities:', error)
-    } finally {
-      setLoading(false)
+    if (cities.length === 0) {
+      dispatch(fetchCities())
     }
-  }
-
-  const fetchCityBlogs = async (cityId) => {
-    try {
-      const response = await fetch(`http://localhost:3001/api/blogs?filters[category][$eq]=city&filters[related_entity][$eq]=${cityId}`)
-      const data = await response.json()
-      setCityBlogs(data.data || [])
-    } catch (error) {
-      console.error('Error fetching city blogs:', error)
-      setCityBlogs([])
-    }
-  }
+  }, [dispatch, cities.length])
 
   const handleCityClick = async (city) => {
-    setSelectedCity(city)
-    await fetchCityBlogs(city.id)
+    dispatch(setSelectedCity(city))
+    // Fetch blogs related to this city when Strapi is available
+    dispatch(fetchBlogs({ category: 'city', related_entity: city.id }))
   }
 
   const handleCloseCard = () => {
-    setSelectedCity(null)
-    setCityBlogs([])
+    dispatch(clearSelectedCity())
+    dispatch(clearBlogs())
   }
 
   if (loading) {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="text-center">Loading cities...</div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center text-red-600">
+          Error loading cities: {error}
+        </div>
       </div>
     )
   }
