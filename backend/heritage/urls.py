@@ -1,0 +1,13 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from . import views
+
+router = DefaultRouter()
+router.register(r'cities', views.CityViewSet)
+router.register(r'cultures', views.CultureViewSet)
+router.register(r'olive-groves', views.OliveGroveViewSet)
+router.register(r'about-us', views.AboutUsViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]

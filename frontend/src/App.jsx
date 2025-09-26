@@ -1,0 +1,32 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import CitiesPage from './pages/CitiesPage'
+import GazaPage from './pages/GazaPage'
+import CulturesPage from './pages/CulturesPage'
+import OliveGrovesPage from './pages/OliveGrovesPage'
+import AboutUsPage from './pages/AboutUsPage'
+import Header from './components/Header'
+import Footer from './components/Footer'
+
+function App() {
+  return (
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/cities" element={<CitiesPage />} />
+            <Route path="/gaza" element={<GazaPage />} />
+            <Route path="/cultures" element={<CulturesPage />} />
+            <Route path="/olive-groves" element={<OliveGrovesPage />} />
+            <Route path="/about-us" element={<AboutUsPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  )
+}
+
+export default App

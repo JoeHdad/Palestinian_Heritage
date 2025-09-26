@@ -1,29 +1,82 @@
 # Palestinian Heritage Website
 
-## Project Overview
-A full-stack web application showcasing Palestinian heritage, culture, and history through interactive maps, blogs, and dedicated pages for cities, cultures, and traditions.
+A full-stack web application celebrating Palestinian heritage, featuring interactive maps, cultural information, and blog content.
+
+## Overview
+
+This project showcases Palestinian cities, cultures, and traditions through an interactive web platform. Users can explore cities on a map, learn about cultural aspects, and read related blog posts.
 
 ## Tech Stack
-- **Frontend**: React 18 + Vite, Tailwind CSS, Redux Toolkit, React Router v6, Leaflet, Framer Motion
-- **Backend**: Python 3.11+, Django 4.x, Django REST Framework, MySQL, Redis
-- **Infrastructure**: Docker, Docker Compose, Nginx, Gunicorn, AWS S3
 
-## Project Structure
-- `/backend`: Django backend application
-- `/frontend`: React frontend application
-- `/docker`: Docker configurations
+- **Frontend**: React with Vite, TailwindCSS, Redux Toolkit, React Router, Leaflet.js
+- **Backend**: Django with Django REST Framework, PostgreSQL
+- **CMS**: Strapi (for blog management)
+- **Deployment**: Docker, GitHub Actions
+
+## Features
+
+- Interactive map of Palestinian cities
+- Detailed city information (population, history, culture)
+- Cultural aspects with filtering
+- Olive groves information
+- Blog sections for cities and cultures
+- About us page
 
 ## Getting Started
-1. Clone the repository
-2. Set up environment variables (copy `.env.example` to `.env`)
-3. Run `docker-compose up` to start the services
 
-## Development
-- Backend: Navigate to `/backend` and run `python manage.py runserver`
-- Frontend: Navigate to `/frontend` and run `npm run dev`
+### Prerequisites
+
+- Docker and Docker Compose
+- Git
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/palestine-heritage.git
+   cd palestine-heritage
+   ```
+
+2. Start the development environment:
+   ```bash
+   docker-compose up --build
+   ```
+
+3. Access the application:
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8000
+   - Django Admin: http://localhost:8000/admin/
+
+### Development
+
+- Frontend: `cd frontend && npm run dev`
+- Backend: `cd backend && python manage.py runserver`
+
+## Project Structure
+
+```
+palestine-heritage/
+├── frontend/          # React application
+├── backend/           # Django API
+├── docker/            # Docker configurations
+├── .github/           # CI/CD workflows
+├── docker-compose.yml
+├── README.md
+└── Full-Stack-PRD.md  # Product requirements
+```
 
 ## Contributing
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests
+5. Submit a pull request
 
 ## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+This project is licensed under the MIT License.
+
+## Contact
+
+For questions or contributions, please open an issue on GitHub.
