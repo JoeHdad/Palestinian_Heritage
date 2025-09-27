@@ -7,14 +7,12 @@ export const fetchBlogs = createAsyncThunk(
     try {
       const queryParams = new URLSearchParams()
 
-      if (filters.category) {
-        queryParams.append('filters[category][$eq]', filters.category)
-      }
-      if (filters.related_entity) {
-        queryParams.append('filters[related_entity][$eq]', filters.related_entity)
+      if (filters.category && filters.id) {
+        queryParams.append('category', filters.category)
+        queryParams.append('id', filters.id)
       }
 
-      const url = `http://localhost:3001/api/blogs?${queryParams.toString()}`
+      const url = `http://localhost:8000/api/blogs/?${queryParams.toString()}`
       const response = await fetch(url)
 
       if (!response.ok) {
@@ -22,7 +20,7 @@ export const fetchBlogs = createAsyncThunk(
       }
 
       const data = await response.json()
-      return data.data || []
+      return Array.isArray(data) ? data : data.results || []
     } catch (error) {
       return rejectWithValue(error.message)
     }

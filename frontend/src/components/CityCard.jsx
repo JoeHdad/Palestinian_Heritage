@@ -1,6 +1,4 @@
-import BlogList from './BlogList'
-
-const CityCard = ({ city, blogs, onClose }) => {
+const CityCard = ({ city, onClose }) => {
   if (!city) return null
 
   return (
@@ -37,8 +35,6 @@ const CityCard = ({ city, blogs, onClose }) => {
             {city.latitude.toFixed(4)}, {city.longitude.toFixed(4)}
           </p>
         </div>
-
-        <BlogList blogs={blogs} title="Related Blogs" />
       </div>
     </div>
   )

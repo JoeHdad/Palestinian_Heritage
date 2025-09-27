@@ -1,5 +1,7 @@
 from django.core.management.base import BaseCommand
-from heritage.models import City, Culture, OliveGrove, AboutUs
+from django.contrib.auth.models import User
+from django.contrib.contenttypes.models import ContentType
+from heritage.models import City, Culture, OliveGrove, AboutUs, Blog
 
 class Command(BaseCommand):
     help = 'Seed the database with sample data'
@@ -12,6 +14,7 @@ class Command(BaseCommand):
         Culture.objects.all().delete()
         OliveGrove.objects.all().delete()
         AboutUs.objects.all().delete()
+        Blog.objects.all().delete()
 
         # Sample cities data
         cities_data = [
@@ -109,5 +112,119 @@ class Command(BaseCommand):
 
         AboutUs.objects.create(**about_data)
         self.stdout.write('Created about us information')
+
+        # Create a sample user for blogs
+        user, created = User.objects.get_or_create(
+            username='admin',
+            defaults={'email': 'admin@example.com', 'is_staff': True, 'is_superuser': True}
+        )
+        if created:
+            user.set_password('password')
+            user.save()
+            self.stdout.write('Created admin user')
+
+        # Get content types
+        city_ct = ContentType.objects.get_for_model(City)
+        culture_ct = ContentType.objects.get_for_model(Culture)
+        olive_ct = ContentType.objects.get_for_model(OliveGrove)
+
+        # Sample blogs data
+        blogs_data = [
+            {
+                'title': 'The Ancient Walls of Jerusalem',
+                'content': '<p>Jerusalem\'s ancient walls have stood for centuries, witnessing the ebb and flow of history. These fortifications tell stories of conquests, sieges, and the enduring spirit of the city.</p><p>The walls were rebuilt by Sultan Suleiman the Magnificent in the 16th century and continue to define the Old City\'s boundaries today.</p>',
+                'category': 'city',
+                'excerpt': 'Exploring the historical significance and architectural marvel of Jerusalem\'s ancient city walls.',
+                'content_type': city_ct,
+                'object_id': 1,  # Jerusalem
+                'is_published': True,
+            },
+            {
+                'title': 'Palestinian Embroidery: Threads of Identity',
+                'content': '<p>Palestinian embroidery, known as "tatreez," is more than just decorative needlework. Each stitch carries cultural significance and tells stories of heritage and resilience.</p><p>The intricate patterns often symbolize elements of Palestinian life, from olive trees to traditional motifs that have been passed down through generations.</p>',
+                'category': 'culture',
+                'excerpt': 'Discover the rich symbolism and cultural importance of traditional Palestinian embroidery.',
+                'content_type': culture_ct,
+                'object_id': 1,  # Palestinian Embroidery
+                'is_published': True,
+            },
+            {
+                'title': 'The Sacred Olive: Symbol of Palestinian Heritage',
+                'content': '<p>The olive tree holds profound significance in Palestinian culture, representing peace, resilience, and deep roots in the land. Many Palestinian families have tended olive groves for generations.</p><p>The olive harvest season brings communities together in a celebration of tradition, hard work, and the bounty of the earth.</p>',
+                'category': 'olive_grove',
+                'excerpt': 'Understanding the cultural and historical importance of olive trees in Palestinian identity.',
+                'content_type': olive_ct,
+                'object_id': 1,  # The Sacred Olive Tree
+                'is_published': True,
+            },
+            {
+                'title': 'Gaza\'s Coastal Heritage',
+                'content': '<p>Gaza City, located on the Mediterranean coast, has a rich maritime history that spans thousands of years. Ancient ports facilitated trade and cultural exchange across the region.</p><p>Today, Gaza\'s coastal heritage continues to shape the city\'s identity and its people\'s connection to the sea.</p>',
+                'category': 'city',
+                'excerpt': 'Exploring Gaza\'s historical relationship with the Mediterranean Sea and maritime traditions.',
+                'content_type': city_ct,
+                'object_id': 2,  # Gaza City
+                'is_published': True,
+            },
+            {
+                'title': 'The Art of Olive Oil Production',
+                'content': '<p>Olive oil production is both an art and a science in Palestinian culture. The process of pressing olives has remained largely unchanged for millennia, preserving traditional methods alongside modern techniques.</p><p>The quality and flavor of Palestinian olive oil is renowned worldwide, reflecting the care and expertise of local producers.</p>',
+                'category': 'culture',
+                'excerpt': 'A deep dive into the traditional methods and cultural significance of olive oil production in Palestine.',
+                'content_type': culture_ct,
+                'object_id': 2,  # Olive Oil Production
+                'is_published': True,
+            },
+            {
+                'title': 'Hebron\'s Ancient Glassblowing Tradition',
+                'content': '<p>Hebron is famous for its centuries-old glassblowing industry, producing intricate glassware that showcases the skill of local artisans. This tradition dates back to the Roman period.</p><p>The glassblowers of Hebron create everything from delicate perfume bottles to ornate lamps, each piece telling a story of craftsmanship and heritage.</p>',
+                'category': 'city',
+                'excerpt': 'Discovering Hebron\'s renowned glassblowing heritage and the artisans who keep this tradition alive.',
+                'content_type': city_ct,
+                'object_id': 3,  # Hebron
+                'is_published': True,
+            },
+            {
+                'title': 'Arabic Calligraphy: The Art of Beautiful Writing',
+                'content': '<p>Arabic calligraphy is both an art form and a spiritual practice in Palestinian culture. The flowing script of the Arabic language creates visual poetry that adorns mosques, homes, and public spaces.</p><p>Master calligraphers spend years perfecting their craft, creating pieces that are both beautiful and meaningful.</p>',
+                'category': 'culture',
+                'excerpt': 'Exploring the artistic and spiritual dimensions of Arabic calligraphy in Palestinian culture.',
+                'content_type': culture_ct,
+                'object_id': 3,  # Arabic Calligraphy
+                'is_published': True,
+            },
+            {
+                'title': 'Nablus: The City of Soap and Sweets',
+                'content': '<p>Nablus is renowned for its traditional soap-making industry and the delicious kanafeh dessert. These culinary traditions reflect the city\'s rich history and cultural heritage.</p><p>The soap factories and sweet shops of Nablus continue to thrive, preserving ancient recipes and techniques passed down through generations.</p>',
+                'category': 'city',
+                'excerpt': 'A culinary journey through Nablus\' famous soap and sweet-making traditions.',
+                'content_type': city_ct,
+                'object_id': 4,  # Nablus
+                'is_published': True,
+            },
+            {
+                'title': 'Bethlehem\'s Olive Wood Carvings',
+                'content': '<p>Bethlehem is world-famous for its olive wood carvings, created by skilled artisans who transform local wood into beautiful religious icons, jewelry, and decorative items.</p><p>This tradition dates back centuries and continues to be an important part of Bethlehem\'s cultural and economic heritage.</p>',
+                'category': 'city',
+                'excerpt': 'The story of Bethlehem\'s olive wood carving tradition and its significance in Palestinian craftsmanship.',
+                'content_type': city_ct,
+                'object_id': 5,  # Bethlehem
+                'is_published': True,
+            },
+            {
+                'title': 'Preserving Palestinian Olive Groves',
+                'content': '<p>Olive groves are not just agricultural assets in Palestine; they are living symbols of heritage and identity. Efforts to preserve these ancient trees connect past and future generations.</p><p>Environmental and cultural preservation work ensures that Palestinian olive groves continue to thrive for centuries to come.</p>',
+                'category': 'olive_grove',
+                'excerpt': 'The importance of preserving Palestinian olive groves for cultural and environmental sustainability.',
+                'content_type': olive_ct,
+                'object_id': 1,  # The Sacred Olive Tree
+                'is_published': True,
+            },
+        ]
+
+        # Create blogs
+        for blog_data in blogs_data:
+            Blog.objects.create(author=user, **blog_data)
+            self.stdout.write(f'Created blog: {blog_data["title"]}')
 
         self.stdout.write(self.style.SUCCESS('Successfully seeded database with sample data'))

@@ -11,6 +11,7 @@ const Header = () => {
           <ul className="flex space-x-6">
             <li><Link to="/" className="text-gray-600 hover:text-gray-800">Home</Link></li>
             <li><Link to="/cities" className="text-gray-600 hover:text-gray-800">Cities</Link></li>
+            <li><Link to="/blogs" className="text-gray-600 hover:text-gray-800">Blogs</Link></li>
             <li><Link to="/gaza" className="text-gray-600 hover:text-gray-800">Gaza</Link></li>
             <li><Link to="/cultures" className="text-gray-600 hover:text-gray-800">Cultures</Link></li>
             <li><Link to="/olive-groves" className="text-gray-600 hover:text-gray-800">Olive Groves</Link></li>

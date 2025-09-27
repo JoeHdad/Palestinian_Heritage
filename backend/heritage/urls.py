@@ -7,6 +7,7 @@ router.register(r'cities', views.CityViewSet)
 router.register(r'cultures', views.CultureViewSet)
 router.register(r'olive-groves', views.OliveGroveViewSet)
 router.register(r'about-us', views.AboutUsViewSet)
+router.register(r'blogs', views.BlogViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),

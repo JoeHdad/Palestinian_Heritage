@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import City, Culture, OliveGrove, AboutUs
+from .models import City, Culture, OliveGrove, AboutUs, Blog
 
 class CitySerializer(serializers.ModelSerializer):
     class Meta:
@@ -20,3 +20,31 @@ class AboutUsSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutUs
         fields = '__all__'
+
+class BlogListSerializer(serializers.ModelSerializer):
+    author_name = serializers.CharField(source='author.username', read_only=True)
+    related_entity_name = serializers.SerializerMethodField()
+    featured_image_url = serializers.ImageField(source='featured_image', read_only=True)
+
+    class Meta:
+        model = Blog
+        fields = ['id', 'title', 'excerpt', 'category', 'author_name', 'created_at', 'related_entity_name', 'featured_image_url']
+
+    def get_related_entity_name(self, obj):
+        if obj.related_entity:
+            return str(obj.related_entity)
+        return None
+
+class BlogDetailSerializer(serializers.ModelSerializer):
+    author_name = serializers.CharField(source='author.username', read_only=True)
+    related_entity_name = serializers.SerializerMethodField()
+    featured_image_url = serializers.ImageField(source='featured_image', read_only=True)
+
+    class Meta:
+        model = Blog
+        fields = ['id', 'title', 'content', 'excerpt', 'category', 'author_name', 'created_at', 'updated_at', 'related_entity_name', 'featured_image_url', 'is_published']
+
+    def get_related_entity_name(self, obj):
+        if obj.related_entity:
+            return str(obj.related_entity)
+        return None

@@ -1,5 +1,7 @@
 from django.contrib import admin
-from .models import City, Culture, OliveGrove, AboutUs
+from ckeditor.widgets import CKEditorWidget
+from django import forms
+from .models import City, Culture, OliveGrove, AboutUs, Blog
 
 @admin.register(City)
 class CityAdmin(admin.ModelAdmin):
@@ -16,3 +18,38 @@ class OliveGroveAdmin(admin.ModelAdmin):
 @admin.register(AboutUs)
 class AboutUsAdmin(admin.ModelAdmin):
     list_display = ('mission',)
+
+class BlogAdminForm(forms.ModelForm):
+    content = forms.CharField(widget=CKEditorWidget())
+
+    class Meta:
+        model = Blog
+        fields = '__all__'
+
+@admin.register(Blog)
+class BlogAdmin(admin.ModelAdmin):
+    form = BlogAdminForm
+    list_display = ('title', 'category', 'author', 'created_at', 'is_published', 'related_entity_display')
+    list_filter = ('category', 'author', 'is_published', 'created_at')
+    search_fields = ('title', 'content')
+    ordering = ('-created_at',)
+    readonly_fields = ('created_at', 'updated_at')
+
+    def related_entity_display(self, obj):
+        if obj.related_entity:
+            return str(obj.related_entity)
+        return "None"
+    related_entity_display.short_description = "Related Entity"
+
+    # Bulk actions
+    actions = ['publish_blogs', 'unpublish_blogs']
+
+    def publish_blogs(self, request, queryset):
+        queryset.update(is_published=True)
+        self.message_user(request, f"{queryset.count()} blog(s) published.")
+    publish_blogs.short_description = "Publish selected blogs"
+
+    def unpublish_blogs(self, request, queryset):
+        queryset.update(is_published=False)
+        self.message_user(request, f"{queryset.count()} blog(s) unpublished.")
+    unpublish_blogs.short_description = "Unpublish selected blogs"
