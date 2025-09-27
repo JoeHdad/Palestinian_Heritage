@@ -2,8 +2,8 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.db.models import Q
-from .models import City, Culture, OliveGrove, AboutUs, Blog
-from .serializers import CitySerializer, CultureSerializer, OliveGroveSerializer, AboutUsSerializer, BlogListSerializer, BlogDetailSerializer
+from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock
+from .serializers import CitySerializer, CultureSerializer, OliveGroveSerializer, AboutUsSerializer, BlogListSerializer, BlogDetailSerializer, PageSerializer, ContentBlockSerializer
 
 class CityViewSet(viewsets.ModelViewSet):
     queryset = City.objects.all()
@@ -50,3 +50,18 @@ class BlogViewSet(viewsets.ReadOnlyModelViewSet):
         recent_blogs = self.get_queryset().order_by('-created_at')[:5]
         serializer = self.get_serializer(recent_blogs, many=True)
         return Response(serializer.data)
+
+class PageViewSet(viewsets.ModelViewSet):
+    queryset = Page.objects.all()
+    serializer_class = PageSerializer
+
+class ContentBlockViewSet(viewsets.ModelViewSet):
+    queryset = ContentBlock.objects.filter(is_published=True)
+    serializer_class = ContentBlockSerializer
+
+    def get_queryset(self):
+        queryset = ContentBlock.objects.filter(is_published=True)
+        page = self.request.query_params.get('page', None)
+        if page:
+            queryset = queryset.filter(page__name=page)
+        return queryset

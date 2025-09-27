@@ -86,3 +86,41 @@ class AboutUs(models.Model):
 
     def __str__(self):
         return "About Us"
+
+class Page(models.Model):
+    PAGE_CHOICES = [
+        ('home', 'Home'),
+        ('about', 'About'),
+        ('gaza', 'Gaza'),
+        ('culture', 'Culture'),
+        ('olives', 'Olives'),
+    ]
+    name = models.CharField(max_length=50, choices=PAGE_CHOICES, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.get_name_display()
+
+class ContentBlock(models.Model):
+    BLOCK_TYPES = [
+        ('hero', 'Hero'),
+        ('section', 'Section'),
+        ('media', 'Media'),
+    ]
+    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='blocks')
+    block_type = models.CharField(max_length=20, choices=BLOCK_TYPES)
+    title = models.CharField(max_length=200, blank=True)
+    content = models.JSONField()  # Flexible content storage
+    media = models.ImageField(upload_to='page_media/', blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+    is_published = models.BooleanField(default=False)
+    version = models.PositiveIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.page.name} - {self.block_type} - {self.title or 'Untitled'}"

@@ -1,10 +1,26 @@
+import React, { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchPageContent } from '../store/slices/pageContentSlice'
+import HeroComponent from '../components/HeroComponent'
+
 const HomePage = () => {
+  const dispatch = useDispatch()
+  const { content, loading, error } = useSelector((state) => state.pageContent)
+
+  useEffect(() => {
+    dispatch(fetchPageContent('home'))
+  }, [dispatch])
+
+  const homeBlocks = content.home || []
+  const heroBlock = homeBlocks.find(block => block.block_type === 'hero')
+
+  if (loading) return <div className="text-center py-8">Loading...</div>
+  if (error) return <div className="text-center py-8 text-red-500">Error: {error}</div>
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-bold text-center mb-8">Welcome to Palestinian Heritage</h1>
-      <p className="text-lg text-center text-gray-600">
-        Explore the rich culture, history, and traditions of Palestine.
-      </p>
+    <div>
+      <HeroComponent heroData={heroBlock} />
+      {/* Additional sections can be added here */}
     </div>
   )
 }

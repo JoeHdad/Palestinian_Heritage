@@ -8,6 +8,8 @@ router.register(r'cultures', views.CultureViewSet)
 router.register(r'olive-groves', views.OliveGroveViewSet)
 router.register(r'about-us', views.AboutUsViewSet)
 router.register(r'blogs', views.BlogViewSet)
+router.register(r'pages', views.PageViewSet)
+router.register(r'content-blocks', views.ContentBlockViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),

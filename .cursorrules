@@ -1,0 +1,52 @@
+# AI Safety Rules for Palestinian Heritage Project
+
+## Code Quality Standards
+- Always use semantic HTML5 elements
+- Implement proper ARIA labels for accessibility
+- Follow React best practices and hooks guidelines
+- Use TypeScript for type safety (when applicable)
+- Write clean, readable, and maintainable code
+- Follow consistent naming conventions
+
+## Security Guidelines
+- Never expose sensitive data in client-side code
+- Validate all user inputs on both client and server
+- Use HTTPS for all external communications
+- Implement proper authentication and authorization
+- Sanitize all dynamic content to prevent XSS attacks
+
+## Cultural Sensitivity
+- Respect Palestinian cultural heritage and narratives
+- Use accurate and respectful language
+- Avoid politically charged or biased content
+- Ensure content accuracy and cultural appropriateness
+- Maintain neutrality while honoring Palestinian identity
+
+## Performance Optimization
+- Optimize images and media assets
+- Implement lazy loading for better performance
+- Minimize bundle sizes
+- Use efficient React patterns (memo, useMemo, useCallback)
+- Implement proper caching strategies
+
+## Accessibility (WCAG 2.1 AA)
+- Provide alternative text for all images
+- Ensure sufficient color contrast ratios
+- Make all interactive elements keyboard accessible
+- Use proper heading hierarchy
+- Support screen readers with ARIA attributes
+- Ensure responsive design works on all devices
+
+## Development Workflow
+- Follow Git discipline with clear commit messages
+- Use feature branches for development
+- Test changes thoroughly before committing
+- Document significant changes and decisions
+- Maintain clean and organized code structure
+
+## Content Management
+- All content should be manageable through admin interface
+- Support multiple languages (starting with Arabic and English)
+- Implement content versioning and draft/publish workflow
+- Ensure content is SEO-friendly
+- Maintain content integrity and accuracy

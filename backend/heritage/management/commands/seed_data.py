@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
-from heritage.models import City, Culture, OliveGrove, AboutUs, Blog
+from heritage.models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock
 
 class Command(BaseCommand):
     help = 'Seed the database with sample data'
@@ -15,6 +15,8 @@ class Command(BaseCommand):
         OliveGrove.objects.all().delete()
         AboutUs.objects.all().delete()
         Blog.objects.all().delete()
+        Page.objects.all().delete()
+        ContentBlock.objects.all().delete()
 
         # Sample cities data
         cities_data = [
@@ -226,5 +228,206 @@ class Command(BaseCommand):
         for blog_data in blogs_data:
             Blog.objects.create(author=user, **blog_data)
             self.stdout.write(f'Created blog: {blog_data["title"]}')
+
+        # Create pages
+        pages_data = [
+            {'name': 'home'},
+            {'name': 'about'},
+            {'name': 'gaza'},
+            {'name': 'culture'},
+            {'name': 'olives'},
+        ]
+
+        pages = {}
+        for page_data in pages_data:
+            page = Page.objects.create(**page_data)
+            pages[page.name] = page
+            self.stdout.write(f'Created page: {page.name}')
+
+        # Create content blocks for home page
+        home_content = [
+            {
+                'page': pages['home'],
+                'block_type': 'hero',
+                'title': 'أهلاً بك في تراث فلسطين',
+                'content': {'description': 'اكتشف الثقافة الغنية والتاريخ والتقاليد الفلسطينية'},
+                'order': 1,
+                'is_published': True,
+            },
+            {
+                'page': pages['home'],
+                'block_type': 'section',
+                'title': 'مدن فلسطين',
+                'content': {'description': 'استكشف المدن التاريخية والثقافية في فلسطين'},
+                'order': 2,
+                'is_published': True,
+            },
+            {
+                'page': pages['home'],
+                'block_type': 'section',
+                'title': 'الثقافة الفلسطينية',
+                'content': {'description': 'تعرف على التقاليد والفنون الفلسطينية'},
+                'order': 3,
+                'is_published': True,
+            },
+            {
+                'page': pages['home'],
+                'block_type': 'section',
+                'title': 'بساتين الزيتون',
+                'content': {'description': 'رمز السلام والصمود في فلسطين'},
+                'order': 4,
+                'is_published': True,
+            },
+        ]
+
+        for content_data in home_content:
+            ContentBlock.objects.create(**content_data)
+            self.stdout.write(f'Created content block: {content_data["title"]}')
+
+        # Create content blocks for about page
+        about_content = [
+            {
+                'page': pages['about'],
+                'block_type': 'section',
+                'title': 'Our Mission',
+                'content': {'description': 'To preserve and share Palestinian cultural heritage through digital means, making it accessible to people worldwide.'},
+                'order': 1,
+                'is_published': True,
+            },
+            {
+                'page': pages['about'],
+                'block_type': 'section',
+                'title': 'Our Vision',
+                'content': {'description': 'Create an interactive platform that educates, inspires, and connects people with Palestinian culture, history, and traditions.'},
+                'order': 2,
+                'is_published': True,
+            },
+            {
+                'page': pages['about'],
+                'block_type': 'section',
+                'title': 'Our Team',
+                'content': {'team': [
+                    {'name': 'Ahmed', 'role': 'Developer', 'bio': 'Passionate about preserving Palestinian heritage through technology.'},
+                    {'name': 'Layla', 'role': 'Designer', 'bio': 'Focused on creating beautiful, culturally sensitive designs.'},
+                    {'name': 'Omar', 'role': 'Content Creator', 'bio': 'Dedicated to sharing Palestinian stories and culture.'}
+                ]},
+                'order': 3,
+                'is_published': True,
+            },
+            {
+                'page': pages['about'],
+                'block_type': 'section',
+                'title': 'Timeline',
+                'content': {'events': [
+                    {'year': '2020', 'event': 'Project inception'},
+                    {'year': '2021', 'event': 'Initial development'},
+                    {'year': '2022', 'event': 'Beta launch'},
+                    {'year': '2023', 'event': 'Full platform release'},
+                    {'year': '2024', 'event': 'Phase 4 completion'}
+                ]},
+                'order': 4,
+                'is_published': True,
+            },
+        ]
+
+        for content_data in about_content:
+            ContentBlock.objects.create(**content_data)
+            self.stdout.write(f'Created content block: {content_data["title"]}')
+
+        # Create content blocks for gaza page
+        gaza_content = [
+            {
+                'page': pages['gaza'],
+                'block_type': 'section',
+                'title': 'Historical Gallery',
+                'content': {'images': [
+                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Ancient+Port', 'caption': 'Ancient Gaza Port'},
+                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Market', 'caption': 'Traditional Gaza Market'},
+                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Architecture', 'caption': 'Historic Architecture'}
+                ]},
+                'order': 1,
+                'is_published': True,
+            },
+            {
+                'page': pages['gaza'],
+                'block_type': 'section',
+                'title': 'Cultural Highlights',
+                'content': {'highlights': [
+                    {'title': 'Coastal Heritage', 'description': 'Gaza\'s rich maritime history spans thousands of years.'},
+                    {'title': 'Artistic Resilience', 'description': 'Despite challenges, Gaza maintains a vibrant arts scene.'},
+                    {'title': 'Educational Excellence', 'description': 'Gaza is known for its strong emphasis on education.'}
+                ]},
+                'order': 2,
+                'is_published': True,
+            },
+        ]
+
+        for content_data in gaza_content:
+            ContentBlock.objects.create(**content_data)
+            self.stdout.write(f'Created content block: {content_data["title"]}')
+
+        # Create content blocks for culture page
+        culture_content = [
+            {
+                'page': pages['culture'],
+                'block_type': 'section',
+                'title': 'Tradition Cards',
+                'content': {'traditions': [
+                    {'name': 'Palestinian Embroidery', 'description': 'Traditional cross-stitch embroidery with geometric patterns.', 'image': 'https://via.placeholder.com/300x200?text=Embroidery'},
+                    {'name': 'Olive Oil Production', 'description': 'Ancient methods of producing olive oil passed down through generations.', 'image': 'https://via.placeholder.com/300x200?text=Oil+Production'},
+                    {'name': 'Arabic Calligraphy', 'description': 'The art of beautiful Arabic script and spiritual practice.', 'image': 'https://via.placeholder.com/300x200?text=Calligraphy'}
+                ]},
+                'order': 1,
+                'is_published': True,
+            },
+            {
+                'page': pages['culture'],
+                'block_type': 'section',
+                'title': 'Media Gallery',
+                'content': {'media': [
+                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+1', 'caption': 'Traditional Palestinian dance'},
+                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+2', 'caption': 'Artisan at work'},
+                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+3', 'caption': 'Cultural festival'}
+                ]},
+                'order': 2,
+                'is_published': True,
+            },
+        ]
+
+        for content_data in culture_content:
+            ContentBlock.objects.create(**content_data)
+            self.stdout.write(f'Created content block: {content_data["title"]}')
+
+        # Create content blocks for olives page
+        olives_content = [
+            {
+                'page': pages['olives'],
+                'block_type': 'section',
+                'title': 'Economic Impact',
+                'content': {'stats': [
+                    {'label': 'Olive Oil Production', 'value': '25,000 tons/year', 'description': 'Annual olive oil production in Palestine'},
+                    {'label': 'Export Value', 'value': '$50M', 'description': 'Annual export value of Palestinian olive oil'},
+                    {'label': 'Jobs Created', 'value': '100,000+', 'description': 'People employed in olive industry'}
+                ]},
+                'order': 1,
+                'is_published': True,
+            },
+            {
+                'page': pages['olives'],
+                'block_type': 'section',
+                'title': 'Symbolic Imagery',
+                'content': {'images': [
+                    {'url': 'https://via.placeholder.com/500x300?text=Olive+Tree+Symbol', 'caption': 'The olive tree as a symbol of peace and resilience'},
+                    {'url': 'https://via.placeholder.com/500x300?text=Ancient+Groves', 'caption': 'Ancient olive groves passed down through generations'},
+                    {'url': 'https://via.placeholder.com/500x300?text=Harvest+Season', 'caption': 'The olive harvest season brings communities together'}
+                ]},
+                'order': 2,
+                'is_published': True,
+            },
+        ]
+
+        for content_data in olives_content:
+            ContentBlock.objects.create(**content_data)
+            self.stdout.write(f'Created content block: {content_data["title"]}')
 
         self.stdout.write(self.style.SUCCESS('Successfully seeded database with sample data'))

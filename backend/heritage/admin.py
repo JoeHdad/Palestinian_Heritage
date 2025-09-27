@@ -1,7 +1,7 @@
 from django.contrib import admin
 from ckeditor.widgets import CKEditorWidget
 from django import forms
-from .models import City, Culture, OliveGrove, AboutUs, Blog
+from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock
 
 @admin.register(City)
 class CityAdmin(admin.ModelAdmin):
@@ -53,3 +53,28 @@ class BlogAdmin(admin.ModelAdmin):
         queryset.update(is_published=False)
         self.message_user(request, f"{queryset.count()} blog(s) unpublished.")
     unpublish_blogs.short_description = "Unpublish selected blogs"
+
+@admin.register(Page)
+class PageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'created_at', 'updated_at')
+
+@admin.register(ContentBlock)
+class ContentBlockAdmin(admin.ModelAdmin):
+    list_display = ('page', 'block_type', 'title', 'order', 'is_published', 'version')
+    list_filter = ('page', 'block_type', 'is_published')
+    search_fields = ('title', 'content')
+    ordering = ('page', 'order')
+    readonly_fields = ('created_at', 'updated_at')
+
+    # Bulk actions for publish/unpublish
+    actions = ['publish_blocks', 'unpublish_blocks']
+
+    def publish_blocks(self, request, queryset):
+        queryset.update(is_published=True)
+        self.message_user(request, f"{queryset.count()} content block(s) published.")
+    publish_blocks.short_description = "Publish selected content blocks"
+
+    def unpublish_blocks(self, request, queryset):
+        queryset.update(is_published=False)
+        self.message_user(request, f"{queryset.count()} content block(s) unpublished.")
+    unpublish_blocks.short_description = "Unpublish selected content blocks"

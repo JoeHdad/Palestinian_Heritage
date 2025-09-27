@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import City, Culture, OliveGrove, AboutUs, Blog
+from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock
 
 class CitySerializer(serializers.ModelSerializer):
     class Meta:
@@ -34,6 +34,18 @@ class BlogListSerializer(serializers.ModelSerializer):
         if obj.related_entity:
             return str(obj.related_entity)
         return None
+
+class PageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Page
+        fields = '__all__'
+
+class ContentBlockSerializer(serializers.ModelSerializer):
+    media_url = serializers.ImageField(source='media', read_only=True)
+
+    class Meta:
+        model = ContentBlock
+        fields = '__all__'
 
 class BlogDetailSerializer(serializers.ModelSerializer):
     author_name = serializers.CharField(source='author.username', read_only=True)

@@ -1,0 +1,72 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master, phase4 ]
+  pull_request:
+    branches: [ main, master, phase4 ]
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    - name: Run migrations
+      run: |
+        cd backend
+        python manage.py migrate
+    - name: Run tests
+      run: |
+        cd backend
+        python manage.py test
+
+  test-frontend:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: frontend/package-lock.json
+    - name: Install dependencies
+      run: |
+        cd frontend
+        npm ci
+    - name: Run linting
+      run: |
+        cd frontend
+        npm run lint
+    - name: Run tests
+      run: |
+        cd frontend
+        npm test -- --watchAll=false --passWithNoTests
+
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    needs: [test-backend, test-frontend]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build Docker images
+      run: docker-compose build
+    - name: Run Docker containers
+      run: docker-compose up -d
+    - name: Wait for services
+      run: |
+        timeout 60 bash -c 'until curl -f http://localhost:8000/api/pages/; do sleep 2; done'
+        timeout 60 bash -c 'until curl -f http://localhost:3000; do sleep 2; done'
+    - name: Run integration tests
+      run: |
+        # Add integration tests here
+        echo "Integration tests would run here"
