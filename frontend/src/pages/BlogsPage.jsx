@@ -1,11 +1,15 @@
 import React from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import useBlogs from '../hooks/useBlogs'
 import BlogList from '../components/BlogList'
 
 const BlogsPage = () => {
   const { category } = useParams()
-  const filters = category ? {} : {} // For now, no filters from URL
+  const [searchParams] = useSearchParams()
+  const cityId = searchParams.get('cityId')
+  const cityName = searchParams.get('cityName')
+
+  const filters = cityId ? { category: 'city', id: cityId } : (category ? {} : {})
   const { blogs, loading, error, refetch } = useBlogs(filters)
 
   if (loading) {
@@ -37,7 +41,7 @@ const BlogsPage = () => {
     <div className="min-h-screen bg-gray-50">
       <BlogList
         blogs={blogs}
-        title={category ? `${category.replace('_', ' ').toUpperCase()} Articles` : "Latest Articles"}
+        title={cityName ? `Blogs about ${cityName}` : (category ? `${category.replace('_', ' ').toUpperCase()} Articles` : "Latest Articles")}
         isCompact={false}
         showFilters={true}
         showPagination={true}

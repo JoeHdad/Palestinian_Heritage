@@ -1,16 +1,23 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
+import { useEffect } from 'react'
 import 'leaflet/dist/leaflet.css'
-import L from 'leaflet'
 
-// Fix for default markers in react-leaflet
-delete L.Icon.Default.prototype._getIconUrl
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-})
+// Component to control map center and zoom
+const MapController = ({ selectedCity }) => {
+  const map = useMap()
 
-const MapComponent = ({ cities, onCityClick }) => {
+  useEffect(() => {
+    if (selectedCity) {
+      map.flyTo([selectedCity.latitude, selectedCity.longitude], 12, {
+        duration: 1.5
+      })
+    }
+  }, [selectedCity, map])
+
+  return null
+}
+
+const MapComponent = ({ cities, selectedCity, onCityClick }) => {
   // Default center on Palestine region
   const defaultCenter = [31.5, 35.0]
   const defaultZoom = 8
@@ -26,10 +33,12 @@ const MapComponent = ({ cities, onCityClick }) => {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
+        <MapController selectedCity={selectedCity} />
         {cities.map((city) => (
           <Marker
             key={city.id}
             position={[city.latitude, city.longitude]}
+            zIndexOffset={selectedCity && selectedCity.id === city.id ? 1000 : 0}
             eventHandlers={{
               click: () => onCityClick(city),
             }}

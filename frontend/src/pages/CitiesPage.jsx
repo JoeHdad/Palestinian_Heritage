@@ -48,7 +48,7 @@ const CitiesPage = () => {
       <div className={`flex gap-6 transition-all duration-300 ${selectedCity ? 'flex-col lg:flex-row' : ''}`}>
         {/* Map Section */}
         <div className={`${selectedCity ? 'lg:w-1/2 w-full' : 'w-full'} mb-6 lg:mb-0`}>
-          <MapComponent cities={cities} onCityClick={handleCityClick} />
+          <MapComponent cities={cities} selectedCity={selectedCity} onCityClick={handleCityClick} />
         </div>
 
         {/* City Details Section */}

@@ -4,6 +4,27 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 import uuid
 
+class UserProfileManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().select_related('user')
+
+    def with_blog_count(self):
+        return self.get_queryset().annotate(
+            blog_count=models.Count('user__blog')
+        )
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    bio = models.TextField(blank=True, null=True)
+    profile_picture_url = models.URLField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = UserProfileManager()
+
+    def __str__(self):
+        return f"{self.user.username}'s profile"
+
 class City(models.Model):
     name = models.CharField(max_length=100)
     population = models.IntegerField()
@@ -124,3 +145,15 @@ class ContentBlock(models.Model):
 
     def __str__(self):
         return f"{self.page.name} - {self.block_type} - {self.title or 'Untitled'}"
+
+class NewsletterSubscriber(models.Model):
+    email = models.EmailField(unique=True)
+    is_active = models.BooleanField(default=True)
+    subscribed_at = models.DateTimeField(auto_now_add=True)
+    unsubscribed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-subscribed_at']
+
+    def __str__(self):
+        return self.email

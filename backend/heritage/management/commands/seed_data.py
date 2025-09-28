@@ -258,7 +258,10 @@ class Command(BaseCommand):
                 'page': pages['home'],
                 'block_type': 'section',
                 'title': 'مدن فلسطين',
-                'content': {'description': 'استكشف المدن التاريخية والثقافية في فلسطين'},
+                'content': {
+                    'description': 'استكشف المدن التاريخية والثقافية في فلسطين',
+                    'image': 'https://picsum.photos/600/400?random=13'
+                },
                 'order': 2,
                 'is_published': True,
             },
@@ -266,7 +269,10 @@ class Command(BaseCommand):
                 'page': pages['home'],
                 'block_type': 'section',
                 'title': 'الثقافة الفلسطينية',
-                'content': {'description': 'تعرف على التقاليد والفنون الفلسطينية'},
+                'content': {
+                    'description': 'تعرف على التقاليد والفنون الفلسطينية',
+                    'image': 'https://picsum.photos/600/400?random=14'
+                },
                 'order': 3,
                 'is_published': True,
             },
@@ -274,7 +280,10 @@ class Command(BaseCommand):
                 'page': pages['home'],
                 'block_type': 'section',
                 'title': 'بساتين الزيتون',
-                'content': {'description': 'رمز السلام والصمود في فلسطين'},
+                'content': {
+                    'description': 'رمز السلام والصمود في فلسطين',
+                    'image': 'https://picsum.photos/600/400?random=15'
+                },
                 'order': 4,
                 'is_published': True,
             },
@@ -282,7 +291,7 @@ class Command(BaseCommand):
 
         for content_data in home_content:
             ContentBlock.objects.create(**content_data)
-            self.stdout.write(f'Created content block: {content_data["title"]}')
+            self.stdout.write('Created home content block')
 
         # Create content blocks for about page
         about_content = [
@@ -341,9 +350,9 @@ class Command(BaseCommand):
                 'block_type': 'section',
                 'title': 'Historical Gallery',
                 'content': {'images': [
-                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Ancient+Port', 'caption': 'Ancient Gaza Port'},
-                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Market', 'caption': 'Traditional Gaza Market'},
-                    {'url': 'https://via.placeholder.com/400x300?text=Gaza+Architecture', 'caption': 'Historic Architecture'}
+                    {'url': 'https://picsum.photos/800/600?random=1', 'caption': 'Ancient Gaza Port ruins showing historical maritime heritage'},
+                    {'url': 'https://picsum.photos/800/600?random=2', 'caption': 'Traditional Gaza souk with local merchants and historic architecture'},
+                    {'url': 'https://picsum.photos/800/600?random=3', 'caption': 'Historic Ottoman-era buildings in Gaza Old City'}
                 ]},
                 'order': 1,
                 'is_published': True,
@@ -373,9 +382,9 @@ class Command(BaseCommand):
                 'block_type': 'section',
                 'title': 'Tradition Cards',
                 'content': {'traditions': [
-                    {'name': 'Palestinian Embroidery', 'description': 'Traditional cross-stitch embroidery with geometric patterns.', 'image': 'https://via.placeholder.com/300x200?text=Embroidery'},
-                    {'name': 'Olive Oil Production', 'description': 'Ancient methods of producing olive oil passed down through generations.', 'image': 'https://via.placeholder.com/300x200?text=Oil+Production'},
-                    {'name': 'Arabic Calligraphy', 'description': 'The art of beautiful Arabic script and spiritual practice.', 'image': 'https://via.placeholder.com/300x200?text=Calligraphy'}
+                    {'name': 'Palestinian Embroidery', 'description': 'Traditional cross-stitch embroidery with geometric patterns.', 'image': 'https://picsum.photos/400/300?random=4'},
+                    {'name': 'Olive Oil Production', 'description': 'Ancient methods of producing olive oil passed down through generations.', 'image': 'https://picsum.photos/400/300?random=5'},
+                    {'name': 'Arabic Calligraphy', 'description': 'The art of beautiful Arabic script and spiritual practice.', 'image': 'https://picsum.photos/400/300?random=6'}
                 ]},
                 'order': 1,
                 'is_published': True,
@@ -385,9 +394,9 @@ class Command(BaseCommand):
                 'block_type': 'section',
                 'title': 'Media Gallery',
                 'content': {'media': [
-                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+1', 'caption': 'Traditional Palestinian dance'},
-                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+2', 'caption': 'Artisan at work'},
-                    {'type': 'image', 'url': 'https://via.placeholder.com/400x300?text=Culture+3', 'caption': 'Cultural festival'}
+                    {'type': 'image', 'url': 'https://picsum.photos/600/400?random=7', 'caption': 'Traditional Palestinian dabke dance celebrating cultural heritage'},
+                    {'type': 'image', 'url': 'https://picsum.photos/600/400?random=8', 'caption': 'Palestinian artisan crafting traditional olive wood carvings'},
+                    {'type': 'image', 'url': 'https://picsum.photos/600/400?random=9', 'caption': 'Vibrant Palestinian cultural festival showcasing traditional music and dance'}
                 ]},
                 'order': 2,
                 'is_published': True,
@@ -417,9 +426,9 @@ class Command(BaseCommand):
                 'block_type': 'section',
                 'title': 'Symbolic Imagery',
                 'content': {'images': [
-                    {'url': 'https://via.placeholder.com/500x300?text=Olive+Tree+Symbol', 'caption': 'The olive tree as a symbol of peace and resilience'},
-                    {'url': 'https://via.placeholder.com/500x300?text=Ancient+Groves', 'caption': 'Ancient olive groves passed down through generations'},
-                    {'url': 'https://via.placeholder.com/500x300?text=Harvest+Season', 'caption': 'The olive harvest season brings communities together'}
+                    {'url': 'https://picsum.photos/600/400?random=10', 'caption': 'The olive tree as a powerful symbol of Palestinian resilience and peace'},
+                    {'url': 'https://picsum.photos/600/400?random=11', 'caption': 'Ancient olive groves in Palestine, many over 2,000 years old'},
+                    {'url': 'https://picsum.photos/600/400?random=12', 'caption': 'Olive harvest season uniting Palestinian families in traditional gathering'}
                 ]},
                 'order': 2,
                 'is_published': True,

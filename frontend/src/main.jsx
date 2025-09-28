@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { store } from './store/store.js'
 import App from './App.jsx'
 import './index.css'
+import './utils/leafletIcons'
 
 const queryClient = new QueryClient({
   defaultOptions: {

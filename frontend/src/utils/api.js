@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Create axios instance
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: 'http://localhost:8001/api', // Updated to match running backend server
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -13,7 +13,7 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     // Add auth token if available
-    const token = localStorage.getItem('authToken')
+    const token = localStorage.getItem('accessToken')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
     }
@@ -29,15 +29,46 @@ api.interceptors.response.use(
   (response) => {
     return response
   },
-  (error) => {
+  async (error) => {
+    const originalRequest = error.config
+
     if (error.response) {
       // Server responded with error status
       const { status, data } = error.response
 
       switch (status) {
         case 401:
-          // Unauthorized - redirect to login or refresh token
-          console.error('Unauthorized access')
+          // Unauthorized - try to refresh token
+          if (!originalRequest._retry) {
+            originalRequest._retry = true
+
+            const refreshToken = localStorage.getItem('refreshToken')
+            if (refreshToken) {
+              try {
+                const refreshResponse = await api.post('/auth/token/refresh/', {
+                  refresh: refreshToken
+                })
+
+                const newAccessToken = refreshResponse.data.access
+                localStorage.setItem('accessToken', newAccessToken)
+
+                // Update the authorization header
+                originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
+
+                // Retry the original request
+                return api(originalRequest)
+              } catch (refreshError) {
+                // Refresh failed - redirect to login
+                localStorage.removeItem('accessToken')
+                localStorage.removeItem('refreshToken')
+                window.location.href = '/login'
+                return Promise.reject(refreshError)
+              }
+            } else {
+              // No refresh token - redirect to login
+              window.location.href = '/login'
+            }
+          }
           break
         case 403:
           // Forbidden

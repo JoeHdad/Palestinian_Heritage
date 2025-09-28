@@ -404,4 +404,5 @@ class BlogDataIntegrityTest(TestCase):
             object_id=999  # Non-existent object
         )
         # related_entity will be None
+        # related_entity will be None
         self.assertIsNone(blog.related_entity)

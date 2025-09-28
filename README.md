@@ -21,6 +21,8 @@ This project showcases Palestinian cities, cultures, and traditions through an i
 - Olive groves information
 - Blog sections for cities and cultures
 - About us page
+- User authentication and profiles
+- Role-based access control (Regular User, Admin, Moderator)
 
 ## Getting Started
 
@@ -43,14 +45,61 @@ This project showcases Palestinian cities, cultures, and traditions through an i
    ```
 
 3. Access the application:
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000
-   - Django Admin: http://localhost:8000/admin/
+    - Frontend: http://localhost:3000
+    - Backend API: http://localhost:8000
+    - Django Admin: http://localhost:8000/admin/
+    - API Documentation: http://localhost:8000/swagger/
+    - API Redoc: http://localhost:8000/redoc/
 
 ### Development
 
 - Frontend: `cd frontend && npm run dev`
 - Backend: `cd backend && python manage.py runserver`
+
+## Testing
+
+### Backend Testing
+
+Run Django tests with coverage:
+```bash
+cd backend
+python manage.py test --settings=palestine_heritage.settings
+coverage run --source=heritage manage.py test heritage.tests --settings=palestine_heritage.settings
+coverage report
+```
+
+### Frontend Testing
+
+Run React tests:
+```bash
+cd frontend
+npm test
+```
+
+## Security
+
+This application implements comprehensive security measures:
+
+- **Authentication**: JWT-based authentication with access/refresh tokens
+- **Authorization**: Role-based access control (Regular User, Admin, Moderator)
+- **Rate Limiting**: API endpoints protected with rate limits (5/min for registration, 10/min for auth)
+- **Security Headers**: XSS protection, content type sniffing prevention, frame options, HSTS
+- **CORS**: Configured for allowed origins
+- **Input Validation**: Comprehensive validation on all forms and API endpoints
+
+### Security Testing
+
+For production deployment, perform:
+- Automated security scanning with OWASP ZAP
+- Code security analysis with Bandit
+- Dependency vulnerability scanning
+- Penetration testing
+
+## API Documentation
+
+Interactive API documentation is available at:
+- Swagger UI: http://localhost:8000/swagger/
+- ReDoc: http://localhost:8000/redoc/
 
 ## Project Structure
 

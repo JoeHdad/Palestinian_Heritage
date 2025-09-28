@@ -1,8 +1,16 @@
+import { useNavigate } from 'react-router-dom'
+
 const CityCard = ({ city, onClose }) => {
+  const navigate = useNavigate()
+
   if (!city) return null
 
+  const handleExploreMore = () => {
+    navigate(`/blogs?cityId=${city.id}&cityName=${encodeURIComponent(city.name)}`)
+  }
+
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto max-h-96 overflow-y-auto">
+    <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
       <div className="flex justify-between items-start mb-4">
         <h2 className="text-2xl font-bold text-gray-800">{city.name}</h2>
         <button
@@ -35,6 +43,15 @@ const CityCard = ({ city, onClose }) => {
             {city.latitude.toFixed(4)}, {city.longitude.toFixed(4)}
           </p>
         </div>
+      </div>
+
+      <div className="mt-6">
+        <button
+          onClick={handleExploreMore}
+          className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+        >
+          Explore More
+        </button>
       </div>
     </div>
   )
