@@ -11,6 +11,9 @@ router.register(r'about-us', views.AboutUsViewSet)
 router.register(r'blogs', views.BlogViewSet)
 router.register(r'pages', views.PageViewSet)
 router.register(r'content-blocks', views.ContentBlockViewSet)
+router.register(r'categories', views.CategoryViewSet)
+router.register(r'tags', views.TagViewSet)
+router.register(r'comments', views.CommentViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),

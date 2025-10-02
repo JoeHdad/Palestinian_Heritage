@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Suspense, lazy } from 'react'
 import { Link, useParams } from 'react-router-dom'
+
+const CommentSection = lazy(() => import('./CommentSection'))
 
 const BlogDetail = ({ blog }) => {
   const { id } = useParams()
@@ -25,9 +27,9 @@ const BlogDetail = ({ blog }) => {
   }
 
   const categoryColors = {
-    city: 'bg-blue-100 text-blue-800',
-    culture: 'bg-green-100 text-green-800',
-    olive_grove: 'bg-yellow-100 text-yellow-800'
+    'City': 'bg-blue-100 text-blue-800',
+    'Culture': 'bg-green-100 text-green-800',
+    'Olive Grove': 'bg-yellow-100 text-yellow-800'
   }
 
   const shareUrl = window.location.href
@@ -63,8 +65,8 @@ const BlogDetail = ({ blog }) => {
           <div className="absolute inset-0 bg-black bg-opacity-40" />
           <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
             <div className="max-w-4xl mx-auto">
-              <span className={`inline-block px-3 py-1 text-sm font-semibold rounded-full mb-4 ${categoryColors[blog.category] || 'bg-gray-100 text-gray-800'}`}>
-                {blog.category.replace('_', ' ').toUpperCase()}
+              <span className={`inline-block px-3 py-1 text-sm font-semibold rounded-full mb-4 ${categoryColors[blog.category_name] || 'bg-gray-100 text-gray-800'}`}>
+                {blog.category_name}
               </span>
               <h1 className="text-4xl md:text-5xl font-bold mb-4">{blog.title}</h1>
               <div className="flex items-center space-x-4 text-sm">
@@ -109,8 +111,8 @@ const BlogDetail = ({ blog }) => {
             {/* Article Header (if no hero image) */}
             {!blog.featured_image_url && (
               <header className="mb-8">
-                <span className={`inline-block px-3 py-1 text-sm font-semibold rounded-full mb-4 ${categoryColors[blog.category] || 'bg-gray-100 text-gray-800'}`}>
-                  {blog.category.replace('_', ' ').toUpperCase()}
+                <span className={`inline-block px-3 py-1 text-sm font-semibold rounded-full mb-4 ${categoryColors[blog.category_name] || 'bg-gray-100 text-gray-800'}`}>
+                  {blog.category_name}
                 </span>
                 <h1 className="text-4xl font-bold text-gray-900 mb-4">{blog.title}</h1>
                 <div className="flex items-center space-x-4 text-sm text-gray-600">
@@ -134,6 +136,21 @@ const BlogDetail = ({ blog }) => {
               className="prose prose-lg max-w-none"
               dangerouslySetInnerHTML={{ __html: blog.content }}
             />
+
+            {/* Comments Section */}
+            <Suspense fallback={
+              <div className="bg-white rounded-lg shadow-md p-6 mt-8">
+                <div className="animate-pulse">
+                  <div className="h-6 bg-gray-200 rounded w-1/4 mb-4"></div>
+                  <div className="space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-full"></div>
+                    <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                  </div>
+                </div>
+              </div>
+            }>
+              <CommentSection blogId={blog.id} />
+            </Suspense>
 
             {/* Share Buttons */}
             <div className="mt-8 pt-8 border-t">

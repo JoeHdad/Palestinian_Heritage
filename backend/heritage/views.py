@@ -7,9 +7,9 @@ from django.db.models import Q
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib.auth.models import User
-from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock, NewsletterSubscriber, UserProfile
-from .serializers import CitySerializer, CultureSerializer, OliveGroveSerializer, AboutUsSerializer, BlogListSerializer, BlogDetailSerializer, PageSerializer, ContentBlockSerializer, NewsletterSubscriberSerializer, UserRegistrationSerializer, UserSerializer, UserProfileSerializer, CustomTokenObtainPairSerializer
-from .permissions import IsAdmin, IsModerator, IsRegularUser, IsBlogAuthorOrReadOnly
+from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock, NewsletterSubscriber, UserProfile, Category, Tag, Comment
+from .serializers import CitySerializer, CultureSerializer, OliveGroveSerializer, AboutUsSerializer, BlogListSerializer, BlogDetailSerializer, PageSerializer, ContentBlockSerializer, NewsletterSubscriberSerializer, UserRegistrationSerializer, UserSerializer, UserProfileSerializer, CustomTokenObtainPairSerializer, CategorySerializer, TagSerializer, CommentSerializer
+from .permissions import IsAdmin, IsModerator, IsRegularUser, IsBlogAuthorOrReadOnly, IsCommentAuthor
 
 class CityViewSet(viewsets.ModelViewSet):
     queryset = City.objects.all()
@@ -27,10 +27,35 @@ class AboutUsViewSet(viewsets.ModelViewSet):
     queryset = AboutUs.objects.all()
     serializer_class = AboutUsSerializer
 
+class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+    @action(detail=True, methods=['get'])
+    def blogs(self, request, pk=None):
+        category = self.get_object()
+        blogs = Blog.objects.filter(category=category, is_published=True)
+        serializer = BlogListSerializer(blogs, many=True)
+        return Response(serializer.data)
+
+class TagViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializer
+
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = Comment.objects.filter(is_active=True)
+    serializer_class = CommentSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self):
+        if self.action in ['update', 'partial_update', 'destroy']:
+            return [IsAuthenticated(), IsCommentAuthor()]
+        return super().get_permissions()
+
 class BlogViewSet(viewsets.ModelViewSet):
     queryset = Blog.objects.all()
     serializer_class = BlogListSerializer
-    permission_classes = [IsAuthenticated, IsBlogAuthorOrReadOnly]
+    permission_classes = [IsBlogAuthorOrReadOnly]
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
@@ -47,9 +72,14 @@ class BlogViewSet(viewsets.ModelViewSet):
         else:
             queryset = Blog.objects.filter(is_published=True)
 
+        # New category filtering
+        category_id = self.request.query_params.get('category_id', None)
+        if category_id:
+            queryset = queryset.filter(category_id=category_id)
+
+        # Backward compatibility for old category system
         category = self.request.query_params.get('category', None)
         entity_id = self.request.query_params.get('id', None)
-
         if category and entity_id:
             if category == 'city':
                 queryset = queryset.filter(content_type__model='city', object_id=entity_id)
@@ -58,6 +88,11 @@ class BlogViewSet(viewsets.ModelViewSet):
             elif category == 'olive_grove':
                 queryset = queryset.filter(content_type__model='olive_grove', object_id=entity_id)
 
+        tags = self.request.query_params.get('tags', None)
+        if tags:
+            tag_ids = tags.split(',')
+            queryset = queryset.filter(tags__id__in=tag_ids)
+
         return queryset
 
     @action(detail=False, methods=['get'])
@@ -65,6 +100,32 @@ class BlogViewSet(viewsets.ModelViewSet):
         recent_blogs = self.get_queryset().order_by('-created_at')[:5]
         serializer = self.get_serializer(recent_blogs, many=True)
         return Response(serializer.data)
+
+    @action(detail=False, methods=['get'])
+    def search(self, request):
+        q = request.query_params.get('q', '')
+        if q:
+            queryset = self.get_queryset().filter(
+                Q(title__icontains=q) | Q(content__icontains=q) | Q(excerpt__icontains=q)
+            )
+        else:
+            queryset = self.get_queryset().none()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
+
+    @action(detail=True, methods=['get', 'post'])
+    def comments(self, request, pk=None):
+        blog = self.get_object()
+        if request.method == 'GET':
+            comments = blog.comments.filter(is_active=True)
+            serializer = CommentSerializer(comments, many=True)
+            return Response(serializer.data)
+        elif request.method == 'POST':
+            serializer = CommentSerializer(data=request.data)
+            if serializer.is_valid():
+                serializer.save(user=request.user, blog=blog)
+                return Response(serializer.data, status=status.HTTP_201_CREATED)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class PageViewSet(viewsets.ModelViewSet):
     queryset = Page.objects.all()

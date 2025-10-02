@@ -56,6 +56,7 @@ const ProfilePage = () => {
     }
   }
 
+
   const handlePasswordChange = (e) => {
     const { name, value } = e.target
     setPasswordData(prev => ({
@@ -181,6 +182,32 @@ const ProfilePage = () => {
           </div>
 
           <div className="px-6 py-6">
+            {/* Profile Picture Section */}
+            <div className="flex flex-col items-center mb-8">
+              <div className="relative">
+                <img
+                  src={user.profile?.profile_picture_url || 'https://picsum.photos/150/150?random=99'}
+                  alt={`${user.first_name || user.username}'s profile`}
+                  className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-white shadow-lg"
+                  onError={(e) => {
+                    e.target.src = 'https://picsum.photos/150/150?random=99'
+                  }}
+                />
+                <div className="absolute -bottom-2 -right-2 bg-blue-600 text-white rounded-full p-2 shadow-md">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+              </div>
+              <h2 className="mt-4 text-xl md:text-2xl font-bold text-gray-900">
+                {user.first_name && user.last_name
+                  ? `${user.first_name} ${user.last_name}`
+                  : user.username
+                }
+              </h2>
+              <p className="text-gray-600 text-sm md:text-base">{user.email}</p>
+            </div>
+
             {successMessage && (
               <div className="mb-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded">
                 {successMessage}

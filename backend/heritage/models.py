@@ -28,8 +28,10 @@ class UserProfile(models.Model):
 class City(models.Model):
     name = models.CharField(max_length=100)
     population = models.IntegerField()
+    area = models.FloatField(null=True, blank=True, help_text="Area in km²")
     history = models.TextField()
     culture = models.TextField()
+    landmarks = models.JSONField(default=list, help_text="List of landmarks with name, description, and image URL")
     latitude = models.FloatField()
     longitude = models.FloatField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -58,18 +60,59 @@ class OliveGrove(models.Model):
     def __str__(self):
         return self.title
 
-class Blog(models.Model):
-    CATEGORY_CHOICES = [
-        ('city', 'City'),
-        ('culture', 'Culture'),
-        ('olive_grove', 'Olive Grove'),
-    ]
+class Category(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(unique=True)
+    description = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['slug']),
+        ]
+
+    def __str__(self):
+        return self.name
+
+class Tag(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+    slug = models.SlugField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['slug']),
+        ]
+
+    def __str__(self):
+        return self.name
+
+class Comment(models.Model):
+    content = models.TextField()
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    blog = models.ForeignKey('Blog', on_delete=models.CASCADE, related_name='comments')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['blog', 'created_at']),
+            models.Index(fields=['user']),
+        ]
+
+    def __str__(self):
+        return f"Comment by {self.user.username} on {self.blog.title}"
+
+class Blog(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=200)
     content = models.TextField()  # Rich text
-    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
     author = models.ForeignKey(User, on_delete=models.CASCADE)
+    tags = models.ManyToManyField(Tag, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     # GenericForeignKey fields
@@ -82,6 +125,11 @@ class Blog(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['-created_at']),
+            models.Index(fields=['category']),
+            models.Index(fields=['author']),
+        ]
         permissions = [
             ('can_publish_blog', 'Can publish blog posts'),
         ]

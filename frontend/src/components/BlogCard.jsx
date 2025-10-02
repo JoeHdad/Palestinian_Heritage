@@ -1,24 +1,24 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-const BlogCard = ({
-  id,
-  title,
-  excerpt,
-  category,
-  author,
-  createdAt,
-  featuredImage,
-  readTime
-}) => {
+const BlogCard = ({ blog }) => {
+  const {
+    id,
+    title,
+    excerpt,
+    category_name,
+    tags = [],
+    author_name,
+    created_at,
+    featured_image_url
+  } = blog
   const categoryColors = {
-    city: 'bg-blue-100 text-blue-800',
-    culture: 'bg-green-100 text-green-800',
-    olive_grove: 'bg-yellow-100 text-yellow-800'
+    'City': 'bg-blue-100 text-blue-800',
+    'Culture': 'bg-green-100 text-green-800',
+    'Olive Grove': 'bg-yellow-100 text-yellow-800'
   }
 
   const calculateReadTime = (content) => {
-    if (readTime) return readTime
     // Rough estimation: 200 words per minute
     const words = content ? content.split(' ').length : 0
     return Math.ceil(words / 200)
@@ -33,10 +33,10 @@ const BlogCard = ({
   return (
     <article className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1 transition-transform duration-300">
       {/* Featured Image */}
-      {featuredImage && (
+      {featured_image_url && (
         <div className="h-48 overflow-hidden">
           <img
-            src={featuredImage}
+            src={featured_image_url}
             alt={title}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
             loading="lazy"
@@ -45,11 +45,26 @@ const BlogCard = ({
       )}
 
       <div className="p-6">
-        {/* Category Badge */}
+        {/* Category Badge and Tags */}
         <div className="mb-3">
-          <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full ${categoryColors[category] || 'bg-gray-100 text-gray-800'}`}>
-            {category.replace('_', ' ').toUpperCase()}
+          <span className={`inline-block px-3 py-1 text-xs font-semibold rounded-full ${categoryColors[category_name] || 'bg-gray-100 text-gray-800'}`}>
+            {category_name}
           </span>
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-2">
+              {tags.slice(0, 3).map((tag) => (
+                <span
+                  key={tag.id}
+                  className="inline-block px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded"
+                >
+                  #{tag.name}
+                </span>
+              ))}
+              {tags.length > 3 && (
+                <span className="text-xs text-gray-500">+{tags.length - 3} more</span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Title */}
@@ -67,10 +82,10 @@ const BlogCard = ({
         {/* Meta Information */}
         <div className="flex items-center justify-between text-sm text-gray-500">
           <div className="flex items-center space-x-2">
-            <span className="font-medium">{author}</span>
+            <span className="font-medium">{author_name}</span>
             <span>•</span>
-            <time dateTime={createdAt}>
-              {new Date(createdAt).toLocaleDateString('en-US', {
+            <time dateTime={created_at}>
+              {new Date(created_at).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric'

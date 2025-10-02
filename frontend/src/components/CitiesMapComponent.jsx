@@ -17,9 +17,9 @@ const MapController = ({ selectedCity }) => {
   return null
 }
 
-const MapComponent = ({ cities, selectedCity, onCityClick }) => {
+const CitiesMapComponent = ({ cities, selectedCity, onCityClick }) => {
   // Default center on Palestine region
-  const defaultCenter = [31.5, 35.0]
+  const defaultCenter = [31.8, 35.0]
   const defaultZoom = 8
 
   return (
@@ -63,4 +63,4 @@ const MapComponent = ({ cities, selectedCity, onCityClick }) => {
   )
 }
 
-export default MapComponent
+export default CitiesMapComponent

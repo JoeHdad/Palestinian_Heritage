@@ -2,7 +2,7 @@ from rest_framework import serializers
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock, NewsletterSubscriber, UserProfile
+from .models import City, Culture, OliveGrove, AboutUs, Blog, Page, ContentBlock, NewsletterSubscriber, UserProfile, Category, Tag, Comment
 
 class CitySerializer(serializers.ModelSerializer):
     class Meta:
@@ -24,14 +24,21 @@ class AboutUsSerializer(serializers.ModelSerializer):
         model = AboutUs
         fields = '__all__'
 
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = '__all__'
+
 class BlogListSerializer(serializers.ModelSerializer):
     author_name = serializers.CharField(source='author.username', read_only=True)
     related_entity_name = serializers.SerializerMethodField()
     featured_image_url = serializers.ImageField(source='featured_image', read_only=True)
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    tags = TagSerializer(many=True, read_only=True)
 
     class Meta:
         model = Blog
-        fields = ['id', 'title', 'excerpt', 'category', 'author_name', 'created_at', 'related_entity_name', 'featured_image_url']
+        fields = ['id', 'title', 'excerpt', 'category_name', 'tags', 'author_name', 'created_at', 'related_entity_name', 'featured_image_url']
         read_only_fields = ['author']
 
     def create(self, validated_data):
@@ -161,10 +168,12 @@ class BlogDetailSerializer(serializers.ModelSerializer):
     author_name = serializers.CharField(source='author.username', read_only=True)
     related_entity_name = serializers.SerializerMethodField()
     featured_image_url = serializers.ImageField(source='featured_image', read_only=True)
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    tags = TagSerializer(many=True, read_only=True)
 
     class Meta:
         model = Blog
-        fields = ['id', 'title', 'content', 'excerpt', 'category', 'author_name', 'created_at', 'updated_at', 'related_entity_name', 'featured_image_url', 'is_published']
+        fields = ['id', 'title', 'content', 'excerpt', 'category_name', 'tags', 'author_name', 'created_at', 'updated_at', 'related_entity_name', 'featured_image_url', 'is_published']
         read_only_fields = ['author']
 
     def create(self, validated_data):
@@ -174,4 +183,15 @@ class BlogDetailSerializer(serializers.ModelSerializer):
     def get_related_entity_name(self, obj):
         if obj.related_entity:
             return str(obj.related_entity)
-        return None
+class CategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = '__all__'
+
+class CommentSerializer(serializers.ModelSerializer):
+    user_name = serializers.CharField(source='user.username', read_only=True)
+
+    class Meta:
+        model = Comment
+        fields = ['id', 'content', 'user', 'user_name', 'blog', 'created_at', 'updated_at', 'is_active']
+        read_only_fields = ['user', 'blog']
