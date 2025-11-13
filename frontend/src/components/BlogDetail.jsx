@@ -95,10 +95,6 @@ const BlogDetail = ({ blog }) => {
               <Link to="/" className="text-gray-500 hover:text-blue-600">Home</Link>
             </li>
             <li className="text-gray-400">/</li>
-            <li>
-              <Link to="/blogs" className="text-gray-500 hover:text-blue-600">Blogs</Link>
-            </li>
-            <li className="text-gray-400">/</li>
             <li className="text-gray-900 font-medium truncate">{blog.title}</li>
           </ol>
         </div>

@@ -260,6 +260,7 @@ class Command(BaseCommand):
             {'name': 'City', 'slug': 'city', 'description': 'Blogs about cities'},
             {'name': 'Culture', 'slug': 'culture', 'description': 'Blogs about culture'},
             {'name': 'Olive Grove', 'slug': 'olive-grove', 'description': 'Blogs about olive groves'},
+            {'name': 'Gaza', 'slug': 'gaza', 'description': 'Blogs about Gaza'},
         ]
 
         # Create categories
@@ -348,6 +349,7 @@ class Command(BaseCommand):
         city_cat = Category.objects.get(slug='city')
         culture_cat = Category.objects.get(slug='culture')
         olive_cat = Category.objects.get(slug='olive-grove')
+        gaza_cat = Category.objects.get(slug='gaza')
         history_tag = Tag.objects.get(slug='history')
         tradition_tag = Tag.objects.get(slug='tradition')
         heritage_tag = Tag.objects.get(slug='heritage')
@@ -386,15 +388,15 @@ class Command(BaseCommand):
                 'tags': [tradition_tag, heritage_tag, palestine_tag],
             },
             {
-                'title': 'Gaza\'s Coastal Heritage',
-                'content': '<p>Gaza City, located on the Mediterranean coast, has a rich maritime history that spans thousands of years. Ancient ports facilitated trade and cultural exchange across the region.</p><p>Today, Gaza\'s coastal heritage continues to shape the city\'s identity and its people\'s connection to the sea.</p>',
-                'category': city_cat,
-                'excerpt': 'Exploring Gaza\'s historical relationship with the Mediterranean Sea and maritime traditions.',
-                'content_type': city_ct,
-                'object_id': 2,  # Gaza City
-                'is_published': True,
-                'tags': [history_tag, heritage_tag, palestine_tag],
-            },
+                 'title': 'Gaza\'s Coastal Heritage',
+                 'content': '<p>Gaza City, located on the Mediterranean coast, has a rich maritime history that spans thousands of years. Ancient ports facilitated trade and cultural exchange across the region.</p><p>Today, Gaza\'s coastal heritage continues to shape the city\'s identity and its people\'s connection to the sea.</p>',
+                 'category': gaza_cat,
+                 'excerpt': 'Exploring Gaza\'s historical relationship with the Mediterranean Sea and maritime traditions.',
+                 'content_type': city_ct,
+                 'object_id': 2,  # Gaza City
+                 'is_published': True,
+                 'tags': [history_tag, heritage_tag, palestine_tag],
+             },
             {
                 'title': 'The Art of Olive Oil Production',
                 'content': '<p>Olive oil production is both an art and a science in Palestinian culture. The process of pressing olives has remained largely unchanged for millennia, preserving traditional methods alongside modern techniques.</p><p>The quality and flavor of Palestinian olive oil is renowned worldwide, reflecting the care and expertise of local producers.</p>',

@@ -1,13 +1,8 @@
-import { useNavigate } from 'react-router-dom'
 
 const CityCard = ({ city, onClose }) => {
-  const navigate = useNavigate()
 
   if (!city) return null
 
-  const handleExploreMore = () => {
-    navigate(`/blogs?cityId=${city.id}&cityName=${encodeURIComponent(city.name)}`)
-  }
 
   return (
     <div className="bg-white rounded-lg shadow-lg p-6 max-w-md mx-auto">
@@ -45,14 +40,6 @@ const CityCard = ({ city, onClose }) => {
         </div>
       </div>
 
-      <div className="mt-6">
-        <button
-          onClick={handleExploreMore}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium"
-        >
-          Explore More
-        </button>
-      </div>
     </div>
   )
 }

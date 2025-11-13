@@ -98,44 +98,6 @@ const Header = () => {
                 </AnimatePresence>
               </li>
 
-              {/* Blogs Dropdown */}
-              <li className="relative">
-                <button
-                  onClick={() => handleDropdownToggle('blogs')}
-                  className="flex items-center text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 transition-colors"
-                  aria-haspopup="menu"
-                  aria-expanded={activeDropdown === 'blogs'}
-                >
-                  Blogs
-                  <motion.svg
-                    className="w-4 h-4 ml-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    animate={{ rotate: activeDropdown === 'blogs' ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </motion.svg>
-                </button>
-                <AnimatePresence>
-                  {activeDropdown === 'blogs' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute left-0 mt-2 w-48 bg-white dark:bg-neutral-800 rounded-lg shadow-lg py-2 z-50 border border-neutral-200 dark:border-neutral-700"
-                      role="menu"
-                    >
-                      <Link to="/blogs" className="block px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700" onClick={closeMenus} role="menuitem">All Blogs</Link>
-                      <Link to="/blogs?category=history" className="block px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700" onClick={closeMenus} role="menuitem">History</Link>
-                      <Link to="/blogs?category=culture" className="block px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700" onClick={closeMenus} role="menuitem">Culture</Link>
-                      <Link to="/blogs?category=travel" className="block px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-700" onClick={closeMenus} role="menuitem">Travel</Link>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
 
               <li><Link to="/gaza" className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 transition-colors" onClick={closeMenus}>Gaza</Link></li>
               <li><Link to="/cultures" className="text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 transition-colors" onClick={closeMenus}>Cultures</Link></li>
@@ -289,42 +251,6 @@ const Header = () => {
                     </AnimatePresence>
                   </li>
 
-                  {/* Mobile Blogs */}
-                  <li>
-                    <button
-                      onClick={() => handleDropdownToggle('mobile-blogs')}
-                      className="flex items-center justify-between w-full text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 py-2 transition-colors"
-                      aria-expanded={activeDropdown === 'mobile-blogs'}
-                    >
-                      Blogs
-                      <motion.svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        animate={{ rotate: activeDropdown === 'mobile-blogs' ? 180 : 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </motion.svg>
-                    </button>
-                    <AnimatePresence>
-                      {activeDropdown === 'mobile-blogs' && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="ml-4 mt-2 space-y-1"
-                        >
-                          <Link to="/blogs" className="block text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 py-1" onClick={closeMenus}>All Blogs</Link>
-                          <Link to="/blogs?category=history" className="block text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 py-1" onClick={closeMenus}>History</Link>
-                          <Link to="/blogs?category=culture" className="block text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 py-1" onClick={closeMenus}>Culture</Link>
-                          <Link to="/blogs?category=travel" className="block text-sm text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 py-1" onClick={closeMenus}>Travel</Link>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </li>
 
                   <li><Link to="/gaza" className="block text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 py-2 transition-colors" onClick={closeMenus}>Gaza</Link></li>
                   <li><Link to="/cultures" className="block text-neutral-600 dark:text-neutral-300 hover:text-neutral-800 dark:hover:text-neutral-100 py-2 transition-colors" onClick={closeMenus}>Cultures</Link></li>

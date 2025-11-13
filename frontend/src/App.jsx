@@ -10,7 +10,6 @@ import CulturesPage from './pages/CulturesPage'
 import OliveGrovesPage from './pages/OliveGrovesPage'
 import AboutUsPage from './pages/AboutUsPage'
 import ContactPage from './pages/ContactPage'
-import BlogsPage from './pages/BlogsPage'
 import BlogDetailPage from './pages/BlogDetailPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
@@ -124,17 +123,6 @@ function AnimatedRoutes() {
             <ContactPage />
           </motion.div>
         } />
-        <Route path="/blogs" element={
-          <motion.div
-            initial="initial"
-            animate="in"
-            exit="out"
-            variants={pageVariants}
-            transition={pageTransition}
-          >
-            <BlogsPage />
-          </motion.div>
-        } />
         <Route path="/blogs/:id" element={
           <motion.div
             initial="initial"
@@ -144,17 +132,6 @@ function AnimatedRoutes() {
             transition={pageTransition}
           >
             <BlogDetailPage />
-          </motion.div>
-        } />
-        <Route path="/blogs/category/:category" element={
-          <motion.div
-            initial="initial"
-            animate="in"
-            exit="out"
-            variants={pageVariants}
-            transition={pageTransition}
-          >
-            <BlogsPage />
           </motion.div>
         } />
         <Route path="/login" element={
